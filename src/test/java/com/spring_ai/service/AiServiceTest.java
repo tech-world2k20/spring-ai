@@ -47,7 +47,7 @@ class AiServiceTest {
 
     @Test
     public void testSimilaritySearch() {
-        var res = aiService.similaritySearch("movies of different genre");
+        var res = aiService.similaritySearch("space movie");
         for(var doc: res) {
             System.out.println(doc);
         }

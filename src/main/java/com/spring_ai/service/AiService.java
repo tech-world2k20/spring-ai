@@ -43,12 +43,13 @@ public class AiService {
     }
 
     public List<Document> similaritySearch(String text) {
-        return vectorStore.similaritySearch(text)
-//                (SearchRequest.builder()
-//                .query(text)
-//                .topK(3)
-//                .similarityThreshold(0.3)
-//                .build())
+        return vectorStore.similaritySearch
+//                (text)
+                (SearchRequest.builder()
+                .query(text)
+                .topK(3)
+                .similarityThreshold(0.3)
+                .build())
                 ;
     }
 
