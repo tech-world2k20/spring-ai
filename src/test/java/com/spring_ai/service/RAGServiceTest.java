@@ -28,7 +28,7 @@ class RAGServiceTest {
 
     @Test
     public void testAskAi() {
-        String result = ragService.askAI("what is apple?");
+        String result = ragService.askAI("how to connect to my discord account?");
         System.out.println(result);
     }
 
