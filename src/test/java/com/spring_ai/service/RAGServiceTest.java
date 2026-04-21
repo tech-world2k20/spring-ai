@@ -1,0 +1,35 @@
+package com.spring_ai.service;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.time.ZoneId;
+import java.util.TimeZone;
+
+@SpringBootTest
+class RAGServiceTest {
+
+    @BeforeAll
+    public static void setTimeZone(){
+        TimeZone.setDefault(TimeZone.getTimeZone(ZoneId.of("Asia/Kolkata")));
+    }
+
+
+    @Autowired private RAGService ragService;
+
+
+    @Test
+    public void testIngestDataToVectorStore() {
+        ragService.ingestDataToVectorStore();
+    }
+
+
+    @Test
+    public void testAskAi() {
+        String result = ragService.askAI("what is apple?");
+        System.out.println(result);
+    }
+
+}
