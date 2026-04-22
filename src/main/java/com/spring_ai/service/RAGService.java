@@ -1,9 +1,14 @@
 package com.spring_ai.service;
 
+import com.spring_ai.advisor.TokenUsageAdvisor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -26,6 +31,7 @@ public class RAGService {
     private final ChatClient chatClient;
     private final EmbeddingModel embeddingModel;
     private final VectorStore vectorStore;
+    private final ChatMemory chatMemory;
 
     @Value("classpath:faq.pdf")
     Resource faqPdfResource;
@@ -61,10 +67,25 @@ public class RAGService {
                 .system(systemprompt)
                 .user(prompt)
                 .advisors(
-                        VectorStoreChatMemoryAdvisor.builder(vectorStore)
-                                .conversationId(userId)
-                                .defaultTopK(4)
-                                .build()
+//                        if you want to avoid response on sensitive keywords
+//                        new SafeGuardAdvisor(List.of("Politics", "Gaming"))
+//                        ,
+
+                        MessageChatMemoryAdvisor.builder(chatMemory)
+                                        .conversationId(userId)
+                                                .build()
+                        ,
+//                        VectorStoreChatMemoryAdvisor.builder(vectorStore)
+//                                .conversationId(userId)
+//                                .defaultTopK(4)
+//                                .build()
+                        QuestionAnswerAdvisor.builder(vectorStore)
+                                .searchRequest(SearchRequest.builder()
+                                        .filterExpression("file_name=='faq.pdf'")
+                                        .build())
+                                .build(),
+
+                    new TokenUsageAdvisor()
                 ).call().content();
     }
 

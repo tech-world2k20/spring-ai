@@ -34,7 +34,9 @@ class RAGServiceTest {
 
     @Test
     public void testAskAiWithAdvisor() {
-        String result = ragService.askAIWithAdvisor("what is my bame?", "anshika");
+        String result = ragService.askAIWithAdvisor("""
+                 hello my nmae is Atul. i am a singer
+                """, "atul");
         System.out.println(result);
     }
 
