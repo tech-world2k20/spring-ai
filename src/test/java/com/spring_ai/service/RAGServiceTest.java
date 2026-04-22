@@ -32,4 +32,10 @@ class RAGServiceTest {
         System.out.println(result);
     }
 
+    @Test
+    public void testAskAiWithAdvisor() {
+        String result = ragService.askAIWithAdvisor("what is my bame?", "anshika");
+        System.out.println(result);
+    }
+
 }

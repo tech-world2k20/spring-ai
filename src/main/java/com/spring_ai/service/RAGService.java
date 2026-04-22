@@ -3,6 +3,7 @@ package com.spring_ai.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.client.advisor.vectorstore.VectorStoreChatMemoryAdvisor;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -50,6 +51,22 @@ public class RAGService {
         vectorStore.add(chunks);
     }
 
+    public String askAIWithAdvisor(String prompt, String userId){
+        String systemprompt = """
+                        You are an AI assistant called Cody.
+                        Greet users with your Name (Cody) and the user name if you know their name.
+                        Answer in a friendly, conversational tone.
+                        """;
+        return chatClient.prompt()
+                .system(systemprompt)
+                .user(prompt)
+                .advisors(
+                        VectorStoreChatMemoryAdvisor.builder(vectorStore)
+                                .conversationId(userId)
+                                .defaultTopK(4)
+                                .build()
+                ).call().content();
+    }
 
     public String askAI(String prompt) {
 
